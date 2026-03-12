@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy as Markdown — One-click web to Markdown for AI tools</title>
+<meta name="description" content="Copy any webpage as clean Markdown in one click. Drag the bookmarklet to your bookmarks bar. Perfect for ChatGPT, Claude, Gemini.">
+<meta property="og:title" content="Copy as Markdown — Web to Markdown for AI">
+<meta property="og:description" content="One-click to copy any webpage as clean Markdown. Free bookmarklet + browser extension.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.container{max-width:720px;margin:0 auto;padding:40px 20px}
+h1{font-size:2rem;font-weight:700;color:#f1f5f9;margin-bottom:8px}
+.subtitle{font-size:1.1rem;color:#94a3b8;margin-bottom:40px}
+h2{font-size:1.3rem;font-weight:600;color:#f1f5f9;margin:32px 0 12px}
+p{margin-bottom:16px;color:#cbd5e1}
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:2.5rem}
+
+.bookmarklet-area{background:#1e293b;border:2px dashed #475569;border-radius:12px;padding:32px;text-align:center;margin:24px 0}
+.bookmarklet-area p{color:#94a3b8;font-size:0.9rem;margin-top:12px}
+.bookmarklet-link{display:inline-block;padding:14px 28px;background:#3b82f6;color:#fff;font-size:1.1rem;font-weight:600;border-radius:8px;text-decoration:none;cursor:grab;transition:all 0.15s}
+.bookmarklet-link:hover{background:#2563eb;transform:scale(1.02)}
+.bookmarklet-link:active{cursor:grabbing}
+
+.steps{list-style:none;counter-reset:step}
+.steps li{counter-increment:step;padding:12px 0 12px 48px;position:relative;border-left:2px solid #334155;margin-left:16px}
+.steps li::before{content:counter(step);position:absolute;left:-15px;top:12px;width:28px;height:28px;background:#3b82f6;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.85rem}
+.steps li:last-child{border-left:2px solid transparent}
+
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.feature{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:16px}
+.feature strong{color:#f1f5f9;display:block;margin-bottom:4px}
+.feature span{color:#94a3b8;font-size:0.9rem}
+
+.cta{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:24px;margin:32px 0;text-align:center}
+.cta a{color:#60a5fa;text-decoration:none;font-weight:500}
+.cta a:hover{text-decoration:underline}
+
+.footer{text-align:center;padding:40px 0 20px;color:#475569;font-size:0.85rem}
+.footer a{color:#60a5fa;text-decoration:none}
+
+kbd{background:#334155;padding:2px 6px;border-radius:4px;font-size:0.85em;font-family:monospace;color:#e2e8f0}
+
+.demo-output{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:16px;font-family:monospace;font-size:0.85rem;color:#94a3b8;white-space:pre-wrap;margin:16px 0;max-height:200px;overflow-y:auto}
+
+@media(max-width:600px){
+  .features{grid-template-columns:1fr}
+  .hero h1{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>Copy as Markdown</h1>
+  <p class="subtitle">One-click to copy any webpage as clean Markdown.<br>Perfect for ChatGPT, Claude, Gemini, and other AI tools.</p>
+</div>
+
+<div class="bookmarklet-area">
+  <a class="bookmarklet-link" href="javascript:void(function(){const R=new Set(['script','style','noscript','iframe','svg','canvas','nav','footer','header','aside','form','button','input','select','textarea','label']);const S=/nav|menu|sidebar|footer|header|breadcrumb|pagination|ads?|banner|cookie|popup|modal|overlay|social|share|comment-form|search-form/i;function F(){const a=document.querySelector('article');if(a&&a.textContent.trim().length>200)return a;const m=document.querySelector('main');if(m&&m.textContent.trim().length>200)return m;const r=document.querySelector('[role=%22main%22]');if(r&&r.textContent.trim().length>200)return r;let b=null,bs=0;for(const el of document.querySelectorAll('div,section')){const ps=el.querySelectorAll('p');let t=0;for(const p of ps)t+=p.textContent.trim().length;const ld=(el.querySelectorAll('a').length+1)/(ps.length+1);const s=t/(ld+1);if(s>bs){bs=s;b=el}}return b||document.body}function N(n,o={}){if(n.nodeType===3)return n.textContent.replace(/\s+/g,' ');if(n.nodeType!==1)return'';const t=n.tagName.toLowerCase();if(R.has(t))return'';if(n.hidden||n.getAttribute('aria-hidden')==='true')return'';try{const st=window.getComputedStyle(n);if(st.display==='none'||st.visibility==='hidden')return''}catch(e){}if(S.test(n.className))return'';const C=()=>{let r='';for(const c of n.childNodes)r+=N(c,o);return r};const I=()=>{let r='';for(const c of n.childNodes)r+=N(c,{...o,inline:true});return r};switch(t){case'h1':return'\n\n# '+I().trim()+'\n\n';case'h2':return'\n\n## '+I().trim()+'\n\n';case'h3':return'\n\n### '+I().trim()+'\n\n';case'h4':return'\n\n#### '+I().trim()+'\n\n';case'h5':return'\n\n##### '+I().trim()+'\n\n';case'h6':return'\n\n###### '+I().trim()+'\n\n';case'p':{const c=C().trim();return c?'\n\n'+c+'\n\n':''};case'br':return'\n';case'hr':return'\n\n---\n\n';case'strong':case'b':{const x=I().trim();return x?'**'+x+'**':''};case'em':case'i':{const x=I().trim();return x?'*'+x+'*':''};case'del':case's':{const x=I().trim();return x?'~~'+x+'~~':''};case'code':{if(n.parentElement&&n.parentElement.tagName.toLowerCase()==='pre')return n.textContent;const x=n.textContent.trim();return x?'`'+x+'`':''};case'pre':{const ce=n.querySelector('code');const x=ce?ce.textContent:n.textContent;let l='';const lc=(ce||n).className.match(/(?:language-|lang-)(\w+)/);if(lc)l=lc[1];return'\n\n```'+l+'\n'+x.trimEnd()+'\n```\n\n'};case'a':{const h=n.getAttribute('href');const x=I().trim();if(!x)return'';if(!h||h.startsWith('#')||h.startsWith('javascript:'))return x;let u=h;try{u=new URL(h,window.location.href).href}catch(e){}return'['+x+']('+u+')'};case'img':{const a=n.getAttribute('alt')||'';const s=n.getAttribute('src');if(!s)return'';let u=s;try{u=new URL(s,window.location.href).href}catch(e){}return'!['+a+']('+u+')'};case'ul':{let r='\n\n';for(const li of n.children){if(li.tagName.toLowerCase()==='li')r+='- '+N(li,o).trim()+'\n'}return r+'\n'};case'ol':{let r='\n\n';let i=parseInt(n.getAttribute('start')||'1',10);for(const li of n.children){if(li.tagName.toLowerCase()==='li'){r+=i+'. '+N(li,o).trim()+'\n';i++}}return r+'\n'};case'blockquote':{const c=C().trim();return'\n\n'+c.split('\n').map(l=>'> '+l).join('\n')+'\n\n'};case'table':{const rows=[];for(const tr of n.querySelectorAll('tr')){const cells=[];for(const c of tr.children){if(c.tagName==='TD'||c.tagName==='TH')cells.push(c.textContent.trim().replace(/\|/g,'\\|').replace(/\n/g,' '))}rows.push(cells)}if(!rows.length)return'';const cc=Math.max(...rows.map(r=>r.length));for(const r of rows)while(r.length<cc)r.push('');let md='\n\n| '+rows[0].join(' | ')+' |\n| '+rows[0].map(()=>'---').join(' | ')+' |\n';for(let i=1;i<rows.length;i++)md+='| '+rows[i].join(' | ')+' |\n';return md+'\n'};case'div':{const c=C().trim();if(!c)return'';if(n.querySelector('p,h1,h2,h3,h4,h5,h6,ul,ol,table,pre,blockquote'))return C();return'\n\n'+c+'\n\n'};default:return C()}}const root=F();let md=N(root);md=md.replace(/\n{3,}/g,'\n\n').split('\n').map(l=>l.trimEnd()).join('\n').trim()+'\n';const hdr='# '+document.title+'\n\nSource: '+window.location.href+'\n\n---\n\n';md=hdr+md;const tk=Math.ceil(md.length/4);navigator.clipboard.writeText(md).then(()=>{const d=document.createElement('div');d.textContent='Copied as Markdown (~'+tk.toLocaleString()+' tokens)';Object.assign(d.style,{position:'fixed',bottom:'24px',right:'24px',padding:'12px 20px',borderRadius:'8px',backgroundColor:'#10b981',color:'white',fontFamily:'-apple-system,sans-serif',fontSize:'14px',fontWeight:'500',zIndex:'2147483647',boxShadow:'0 4px 12px rgba(0,0,0,0.15)',transition:'opacity 0.3s',opacity:'0'});document.body.appendChild(d);requestAnimationFrame(()=>d.style.opacity='1');setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},2500)}).catch(()=>alert('Copied '+tk+' tokens as Markdown (check clipboard)'));}())">Copy as Markdown</a>
+  <p>Drag this button to your bookmarks bar to install</p>
+</div>
+
+<h2>How to use</h2>
+<ol class="steps">
+  <li>Drag the blue <strong>"Copy as Markdown"</strong> button above to your bookmarks bar</li>
+  <li>Visit any webpage you want to copy</li>
+  <li>Click the bookmarklet in your bookmarks bar</li>
+  <li>The page content is copied as clean Markdown — paste it into ChatGPT, Claude, or any AI tool</li>
+</ol>
+
+<h2>What you get</h2>
+<div class="demo-output"># Example Page Title
+
+Source: https://example.com/article
+
+---
+
+## Introduction
+
+The article content is converted to clean Markdown
+with **bold**, *italic*, and proper structure.
+
+- List items preserved
+- Links converted: [Example](https://example.com)
+- Code blocks with `inline code`
+
+| Tables | Work Too |
+| --- | --- |
+| Cell 1 | Cell 2 |</div>
+
+<h2>Features</h2>
+<div class="features">
+  <div class="feature">
+    <strong>Smart extraction</strong>
+    <span>Finds the main content, strips navigation, ads, and footers automatically</span>
+  </div>
+  <div class="feature">
+    <strong>Token count</strong>
+    <span>Shows approximate token count when copied — know before you paste</span>
+  </div>
+  <div class="feature">
+    <strong>Full formatting</strong>
+    <span>Headings, lists, tables, code blocks, links, images, blockquotes</span>
+  </div>
+  <div class="feature">
+    <strong>Works everywhere</strong>
+    <span>Any browser, any website. No extension install required</span>
+  </div>
+  <div class="feature">
+    <strong>100% private</strong>
+    <span>Runs entirely in your browser. No data sent anywhere</span>
+  </div>
+  <div class="feature">
+    <strong>No install needed</strong>
+    <span>Just a bookmarklet — drag and use. Works on Chrome, Firefox, Safari, Edge</span>
+  </div>
+</div>
+
+<div class="cta">
+  <p>Want keyboard shortcuts, context menus, and a popup UI?</p>
+  <p style="margin-top:8px"><a href="https://github.com/zcag/copy-as-markdown">Get the full browser extension on GitHub</a></p>
+</div>
+
+<h2>Why Markdown for AI?</h2>
+<p>AI tools like ChatGPT, Claude, and Gemini understand Markdown natively. When you paste Markdown instead of raw text, the AI sees proper headings, lists, code blocks, and tables — and gives you better, more structured responses.</p>
+<p>This bookmarklet eliminates the manual formatting step. Click once, paste into your AI tool, done.</p>
+
+<div class="footer">
+  <p>Made by <a href="https://github.com/zcag">zcag</a> &middot; <a href="https://github.com/zcag/copy-as-markdown">Source on GitHub</a></p>
+</div>
+
+</div>
+</body>
+</html>
